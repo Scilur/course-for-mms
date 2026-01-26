@@ -2,18 +2,11 @@
 
 <main>
   <ul id="users">
-    <li>
-      <app-user [user]="users[0]" (select)="onSelecUser($event)" />
-    </li>
-    <li>
-      <app-user [user]="users[1]" (select)="onSelecUser($event)" />
-    </li>
-    <li>
-      <app-user [user]="users[2]" (select)="onSelecUser($event)" />
-    </li>
-    <li>
-      <app-user [user]="users[3]" (select)="onSelecUser($event)" />
-    </li>
+    @for (user of users; track user.id) {
+      <li>
+        <app-user [user]="user" (select)="onSelecUser($event)" />
+      </li>
+    }
   </ul>
 
   <app-tasks [userName]="selectedUser?.name"/>
