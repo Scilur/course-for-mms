@@ -9,6 +9,11 @@
     }
   </ul>
 
-  <app-tasks [userName]="selectedUser?.name"/>
+  @if (selectedUser) {
+    <app-tasks [userName]="selectedUser.name"/>
+  } @else {
+    <h2>Please select a user to view their tasks.</h2>
+  }
+
 </main>
 
