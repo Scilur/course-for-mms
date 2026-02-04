@@ -12,7 +12,9 @@ import { FormsModule } from '@angular/forms';
 })
 export class NewTicketComponent {
 
-  onSubmit(titleInput: HTMLInputElement) {
-    console.log('Submitted title:', titleInput.value);
+  onSubmit(title: string, request: string, frm: HTMLFormElement) {
+    console.log('Submitted title:', title);
+    console.log('Submitted request:', request);
+    frm.reset();
   }
 }
