@@ -14,16 +14,21 @@ export class NewTicketComponent {
 
   add = output<{ title: string; request: string }>();
 
+  enteredTitle = '';
+  enteredRequest = '';
+
   //@ViewChild('frm') frm?: ElementRef<HTMLFormElement>;
   private frm = viewChild<ElementRef<HTMLFormElement>>('frm');
 
-  onSubmit(title: string, request: string) {
-    console.log('Submitted title:', title);
-    console.log('Submitted request:', request);
+  onSubmit() {
+    console.log('Submitted title:', this.enteredTitle);
+    console.log('Submitted request:', this.enteredRequest);
     //this.frm?.nativeElement.reset();
 
-    this.add.emit({ title, request });
+    this.add.emit({ title: this.enteredTitle, request: this.enteredRequest });
 
-    this.frm()?.nativeElement.reset();
+    //this.frm()?.nativeElement.reset();
+    this.enteredTitle = '';
+    this.enteredRequest = '';
   }
 }
