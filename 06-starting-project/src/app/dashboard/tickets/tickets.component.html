@@ -1,3 +1,15 @@
 <div>
-  <app-new-ticket></app-new-ticket>
+  <ul>
+    @for (ticket of tickets; track ticket.id) {
+      <li>
+        <app-ticket [ticket]="ticket" (close)="onCloseTicket($event)"></app-ticket> <!--  $first, $last, $even, $odd, $count -->
+      </li>
+    } @empty {
+      <p>No tickets found.</p>
+    }
+  </ul>
+</div>
+
+<div>
+  <app-new-ticket (add)="onAdd($event)"></app-new-ticket>
 </div>

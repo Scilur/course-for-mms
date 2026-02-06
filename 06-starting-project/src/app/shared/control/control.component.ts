@@ -1,4 +1,4 @@
-import { Component, ContentChild, ElementRef, HostBinding, HostListener, inject, input, ViewEncapsulation, contentChild } from '@angular/core';
+import { Component, ContentChild, ElementRef, HostBinding, HostListener, inject, input, ViewEncapsulation, contentChild, AfterViewInit, AfterContentInit } from '@angular/core';
 
 @Component({
   selector: 'app-control',
@@ -12,7 +12,7 @@ import { Component, ContentChild, ElementRef, HostBinding, HostListener, inject,
     '(click)': 'onClick()'
   }
 })
-export class ControlComponent {
+export class ControlComponent implements AfterViewInit, AfterContentInit {
   //@HostBinding('class') className = 'control';
   // @HostListener('click') onClick() {
   //   console.log('Control clicked!');
@@ -23,6 +23,19 @@ export class ControlComponent {
 
   //@ContentChild('input') private inputCtrl?: ElementRef<HTMLInputElement | HTMLTextAreaElement>;
   private inputCtrl = contentChild<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('input');
+
+
+  ngAfterViewInit(): void {
+    console.log('AFTER VIEW INIT');
+    console.log('Element:', this.elHost);
+  }
+
+  ngAfterContentInit(): void {
+    console.log('AFTER CONTENT INIT');
+    console.log('Element:', this.elHost);
+  }
+
+
 
   onClick() {
     console.log('Control clicked!');
