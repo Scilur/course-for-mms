@@ -4,21 +4,18 @@
   <div class="control-row">
     <div class="control no-margin">
       <label for="email">Email</label>
-      <input id="email" name="email" type="email" ngModel required email />
+      <input id="email" name="email" type="email" ngModel required email #emailCtrl="ngModel"/>
     </div>
 
     <div class="control no-margin">
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" ngModel required minlength="6" />
+      <input id="password" name="password" type="password" ngModel required minlength="6" #passwordCtrl="ngModel" />
     </div>
 
     <button class="button">Login</button>
   </div>
 
-  @if (form.touched
-    && form.form.controls['email'].touched
-    && form.form.controls['password'].touched
-    && form.invalid) {
+  @if (emailCtrl.touched && passwordCtrl.touched && form.invalid) {
     <p class="control-error">
       Please fill in all fields correctly.
     </p>
