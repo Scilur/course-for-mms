@@ -1,9 +1,14 @@
 import { Component } from '@angular/core';
+import { DecimalPipe, DatePipe } from '@angular/common';
+import { TemperaturePipe } from './temperature.pipe';
+import { SortPipe } from './sort.pipe';
+
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.component.html',
+  imports: [DatePipe, DecimalPipe, TemperaturePipe, SortPipe]
 })
 export class AppComponent {
   currentDate = new Date();
@@ -19,6 +24,8 @@ export class AppComponent {
   ];
 
   onReset(index: number) {
-    this.historicTemperatures[index] = 18;
+    var newArr = [...this.historicTemperatures];
+    newArr[index] = 18;
+    this.historicTemperatures = newArr;
   }
 }
