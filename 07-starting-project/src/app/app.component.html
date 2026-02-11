@@ -9,5 +9,9 @@
     <p>Only for Admins</p>
   } -->
 
-  <p *ngIf="isAdmin()">Only for Admins</p>
+  <!-- <ng-template appAuth="admin">
+    <p>Only for Admins</p>
+  </ng-template> -->
+
+  <p *appAuth="'admin'">Only for Admins</p>
 </main>
