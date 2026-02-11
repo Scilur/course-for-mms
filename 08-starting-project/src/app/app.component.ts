@@ -24,8 +24,9 @@ export class AppComponent {
   ];
 
   onReset(index: number) {
-    var newArr = [...this.historicTemperatures];
-    newArr[index] = 18;
-    this.historicTemperatures = newArr;
+    this.historicTemperatures[index] = 18;
+    // var newArr = [...this.historicTemperatures];
+    // newArr[index] = 18;
+    // this.historicTemperatures = newArr;
   }
 }
