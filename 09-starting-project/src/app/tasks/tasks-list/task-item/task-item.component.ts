@@ -1,16 +1,20 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { Task, TaskStatus } from '../../task.model';
+import { TaskService } from '../../tasks.service';
+import { TaskServiceToken } from '../../../../main';
 
 @Component({
   selector: 'app-task-item',
   standalone: true,
   imports: [FormsModule],
   templateUrl: './task-item.component.html',
-  styleUrl: './task-item.component.css',
+  styleUrls: ['./task-item.component.css'],
 })
 export class TaskItemComponent {
+  private taskService = inject(TaskServiceToken);
+
   task = input.required<Task>();
   taskStatus = computed(() => {
     switch (this.task().status) {
@@ -41,5 +45,7 @@ export class TaskItemComponent {
       default:
         break;
     }
+
+    this.taskService.updateTaskStatus(taskId, newStatus);
   }
 }
