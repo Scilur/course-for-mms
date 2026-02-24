@@ -21,6 +21,8 @@ app.use((req, res, next) => {
 app.get("/places", async (req, res) => {
   await new Promise((resolve) => setTimeout(resolve, 3000));
 
+  //return res.status(500).json({ message: "Simulated server error" });
+
   const fileContent = await fs.readFile("./data/places.json");
 
   const placesData = JSON.parse(fileContent);
@@ -37,6 +39,9 @@ app.get("/user-places", async (req, res) => {
 });
 
 app.put("/user-places", async (req, res) => {
+
+  //return res.status(500).json({ message: "Simulated server error" });
+
   const placeId = req.body.placeId;
 
   const fileContent = await fs.readFile("./data/places.json");
